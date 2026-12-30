@@ -1,0 +1,16 @@
+# Resale Rush Bundled Pixel Fonts & Licenses
+
+1. Press Start 2P (Display / Headings / Buttons / Numeric Badges)
+   - File: fonts/PressStart2P-Regular.ttf
+   - Author: CodeMan38
+   - License: SIL Open Font License 1.1 (OFL-1.1)
+   - Source: https://fonts.google.com/specimen/Press+Start+2P
+
+2. VT323 (Body / Descriptions / Log Rows / Secondary Copy)
+   - File: fonts/VT323-Regular.ttf
+   - Author: Peter Hull
+   - License: SIL Open Font License 1.1 (OFL-1.1)
+   - Source: https://fonts.google.com/specimen/VT323
+
+Both fonts are free for commercial and non-commercial use, offline bundling,
+and static web hosting with zero external network calls.

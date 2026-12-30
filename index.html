@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resale Rush</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23D94E41'/%3E%3Crect x='1' y='1' width='14' height='14' fill='none' stroke='%23221C29' stroke-width='2'/%3E%3Ctext x='8' y='12' text-anchor='middle' font-size='10' font-family='monospace' fill='%23FFFDF7'%3ER%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <header id="hud-bar" class="rr-topbar" aria-label="Shop summary">
+      <div class="hud-brand">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <h1 class="brand-title">RESALE RUSH</h1>
+      </div>
+
+      <div class="cash-pill" aria-label="Live metrics">
+        <span id="hud-cash" class="cash-val">$0.00</span>
+        <span class="cash-sep" aria-hidden="true"></span>
+        <span id="hud-ips" class="cash-rate">+$0.00/s</span>
+        <span class="cash-sep" aria-hidden="true"></span>
+        <span class="cash-life">Life <span id="hud-lifetime">$0.00</span></span>
+        <span id="hud-fe-sep" class="cash-sep" aria-hidden="true" hidden></span>
+        <span id="hud-fe-metric" class="cash-fe" hidden><span id="hud-fe">0 FE (+0%)</span></span>
+      </div>
+
+      <div class="hud-actions">
+        <button type="button" id="btn-open-save-modal" class="mini-btn">Save / Import</button>
+      </div>
+    </header>
+    <!-- One-time dismissible Balance v2 Rebalance Notice (shown after v1 save archive) -->
+    <div id="rebalance-notice" class="rebalance-notice" role="status" aria-live="polite" hidden>
+      <span class="rebalance-notice-text">Balance v2 update: economy rebuilt for a 1&ndash;2 hour playthrough. Your v1 save was archived and progress reset for the new curve.</span>
+      <button type="button" id="btn-dismiss-rebalance-notice" class="mini-btn rebalance-dismiss-btn">Dismiss</button>
+    </div>
+
+    <main id="game-layout">
+      <!-- LEFT COLUMN: Sourcing Generators -->
+      <section id="generators-panel" class="rr-panel gen-panel" aria-label="Sourcing Generators">
+        <div class="panel-hdr">
+          <h2 class="panel-title">GENERATORS</h2>
+          <div class="bulk-toggle" role="group" aria-label="Bulk buy quantity">
+            <button type="button" class="bulk-mode-btn is-active" data-bulk-mode="x1" aria-pressed="true">x1</button>
+            <button type="button" class="bulk-mode-btn" data-bulk-mode="x10" aria-pressed="false">x10</button>
+            <button type="button" class="bulk-mode-btn" data-bulk-mode="max" aria-pressed="false">MAX</button>
+          </div>
+        </div>
+        <div id="generators-list" class="generators-list"></div>
+      </section>
+
+      <!-- CENTER COLUMN: Isometric Diorama + Flip Dock + Recent Flips -->
+      <section id="storefront-column" class="col" aria-label="Storefront and flipping">
+        <section id="storefront-stage" class="diorama-wrap" data-tier="0" aria-label="Isometric storefront diorama">
+          <span id="storefront-tier-label" class="dio-badge">STOREFRONT STAGE 0</span>
+          <span id="storefront-live-pill" class="dio-live">STARTER SHOP</span>
+          <div id="diorama-viewport" class="diorama-viewport">
+            <img
+              id="diorama-img"
+              class="diorama-img rr-pixel"
+              src="./assets/diorama/stage-0.png?v=r9"
+              width="260"
+              height="200"
+              data-scale="1"
+              alt="Isometric thrift storefront diorama"
+            />
+          </div>
+        </section>
+
+        <section id="flip-dock" class="rr-panel flip-dock" aria-label="Active flip and recent flips">
+          <div class="item-card">
+            <div class="item-thumb">
+              <img
+                id="flip-item-sprite"
+                class="item-sprite rr-pixel"
+                src="./assets/items/item-dusty-vintage-mug.png"
+                width="48"
+                height="48"
+                alt="Current thrift item"
+              />
+            </div>
+            <div class="item-meta">
+              <div id="flip-item-name" class="item-name">Dusty Vintage Mug</div>
+              <div id="starter-item-banner" class="item-sub">Starter item &middot; ready to flip</div>
+              <div id="hud-click-power" class="item-sub-rate">$1.00/flip</div>
+            </div>
+            <div id="flip-item-value" class="item-val">+$1.00</div>
+          </div>
+
+          <button type="button" id="btn-flip-item" class="rr-btn rr-btn-flip flip-btn">
+            <span class="flip-btn-label">FLIP AN ITEM</span>
+            <span id="flip-btn-amount" class="flip-btn-value">+$1.00</span>
+          </button>
+
+          <aside id="ticker-panel" class="ticker-box" aria-label="Recent Flips">
+            <div class="ticker-hdr">
+              <h2 class="ticker-title">RECENT FLIPS</h2>
+            </div>
+            <p id="recent-flips-empty" class="empty-hint">Click &ldquo;Flip an Item&rdquo; to sell your Dusty Vintage Mug.</p>
+            <ul id="recent-flips-list" class="ticker-list" aria-live="polite"></ul>
+          </aside>
+        </section>
+      </section>
+
+      <!-- RIGHT COLUMN: Upgrades + Retire & Franchise Prestige -->
+      <section id="right-column" class="col" aria-label="Upgrades and prestige">
+        <section id="upgrades-panel" class="rr-panel upgrades-panel" aria-label="Upgrades">
+          <div class="panel-hdr">
+            <h2 class="panel-title">UPGRADES</h2>
+            <span id="upgrades-count" class="panel-sub">0/10</span>
+          </div>
+          <p id="upgrades-empty" class="empty-hint">Keep flipping and sourcing to unlock prep &amp; tier upgrades.</p>
+          <div id="upgrades-list" class="upgrades-list"></div>
+        </section>
+
+        <section id="prestige-panel" class="rr-panel-prestige prestige-panel" hidden aria-label="Retire and Franchise">
+          <div class="panel-hdr">
+            <h2 class="panel-title">RETIRE &amp; FRANCHISE</h2>
+            <span id="prestige-held-badge" class="panel-sub">0 FE</span>
+          </div>
+
+          <div class="prestige-lcd" id="prestige-preview">
+            <span id="prestige-claimable-fe" class="prestige-fe-val">+0 FE</span>
+            <span id="prestige-projected-bonus" class="prestige-bonus-val">+0% Profit</span>
+          </div>
+
+          <p id="prestige-unlock-hint" class="prestige-note">Reach $5.00M lifetime earnings to retire &amp; franchise.</p>
+
+          <button type="button" id="btn-retire-franchise" class="rr-btn rr-btn-disabled prestige-btn" disabled>
+            RETIRE &amp; FRANCHISE (+0 FE)
+          </button>
+
+          <div class="perks-section">
+            <h3 class="sub-panel-title">LEGACY PERKS</h3>
+            <div id="legacy-perks-list" class="perks-list"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Welcome-Back Offline Progress Modal -->
+  <div id="welcome-back-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcome-back-title" hidden>
+    <div class="rr-modal-welcome modal-card modal-card-welcome">
+      <h2 id="welcome-back-title" class="welcome-title">WHILE YOU WERE AWAY</h2>
+      <p class="welcome-sub">
+        Your shop ran for <span id="offline-duration">0m</span> (<span id="offline-cap-label">8h</span> offline cap)
+      </p>
+      <div id="offline-earned" class="welcome-lcd">+$0.00</div>
+      <button type="button" id="btn-close-welcome-back" class="rr-btn rr-btn-buy welcome-cta">
+        COLLECT EARNINGS
+      </button>
+    </div>
+  </div>
+
+  <!-- Save / Export / Import / Hard Reset Modal -->
+  <div id="save-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="save-modal-title" hidden>
+    <div class="rr-panel modal-card">
+      <div class="modal-header">
+        <h2 id="save-modal-title" class="panel-title">SAVE &amp; BACKUP</h2>
+        <button type="button" id="btn-close-save-modal" class="mini-btn" aria-label="Close">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="save-status-row">
+          <span id="save-status-text" class="save-status-text">Autosaves every 15s</span>
+          <button type="button" id="btn-save-now" class="mini-btn">Save Now</button>
+        </div>
+
+        <label for="save-base64-input" class="field-label">Base64 Save String (Export or Paste to Import)</label>
+        <textarea id="save-base64-input" class="save-textarea" rows="4" spellcheck="false" placeholder="Click Export Save to generate a backup string, or paste one here to import..."></textarea>
+
+        <div class="save-btn-row">
+          <button type="button" id="btn-export-save" class="mini-btn">Export Save</button>
+          <button type="button" id="btn-import-save" class="rr-btn rr-btn-buy modal-action-btn">IMPORT SAVE</button>
+        </div>
+
+        <p id="save-feedback" class="save-feedback" role="status" aria-live="polite" hidden></p>
+
+        <hr class="modal-divider" />
+
+        <div class="hard-reset-box">
+          <div class="hard-reset-header">
+            <span class="field-label">Danger Zone</span>
+            <button type="button" id="btn-hard-reset-step1" class="mini-btn">Hard Reset</button>
+          </div>
+          <div id="hard-reset-confirm-row" class="hard-reset-confirm" hidden>
+            <span class="confirm-prompt">Wipe all progress, FE, and perks permanently?</span>
+            <div class="save-btn-row">
+              <button type="button" id="btn-hard-reset-confirm" class="rr-btn rr-btn-flip modal-action-btn">CONFIRM WIPE</button>
+              <button type="button" id="btn-hard-reset-cancel" class="mini-btn">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

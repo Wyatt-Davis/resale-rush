@@ -1,0 +1,212 @@
+/* Resale Rush — Pixel UI Tokens & Component Kit
+ * Cozy Isometric Storefront
+ * Rule: Affordable prices ALWAYS use buy-green (--rr-buy-bg), NEVER red.
+ */
+
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('./fonts/PressStart2P-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'VT323';
+  src: url('./fonts/VT323-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Palette Tokens */
+  --rr-sky-top: #73BCC9;
+  --rr-sky-mid: #BFE9EC;
+  --rr-lawn: #8BBF78;
+
+  --rr-ink: #221C29;
+  --rr-ink-soft: #4D4559;
+  --rr-border: #3B3247;
+
+  --rr-panel-bg: #FAF4E8;
+  --rr-panel-alt: #EFE5D1;
+  --rr-panel-muted: #DCD0BA;
+  --rr-panel-hi: #FFFFFF;
+
+  /* Buy-Green (MANDATORY for all affordable purchase prices: generators & upgrades) */
+  --rr-buy-bg: #2F8A5B;
+  --rr-buy-hi: #58B884;
+  --rr-buy-dark: #1E5F3E;
+  --rr-buy-hover: #399E6A;
+  --rr-buy-pressed: #247049;
+  --rr-buy-ink: #FFFDF7;
+
+  /* Owned State */
+  --rr-owned-bg: #D7EFE0;
+  --rr-owned-border: #1E5F3E;
+  --rr-owned-ink: #164A30;
+
+  /* Locked & Disabled States */
+  --rr-disabled-bg: #E2D6C3;
+  --rr-disabled-border: #6E6478;
+  --rr-disabled-ink: #4D4559;
+  --rr-locked-bg: #DCD0BA;
+  --rr-locked-border: #4D4559;
+  --rr-locked-ink: #4D4559;
+
+  /* Primary Flip Action (NOT a price — earns cash) */
+  --rr-flip-bg: #D94E41;
+  --rr-flip-hi: #F07A6E;
+  --rr-flip-dark: #962E24;
+  --rr-flip-hover: #E55C4F;
+  --rr-flip-pressed: #B83B30;
+
+  /* Prestige / Franchise Equity (Gold) */
+  --rr-gold: #F2B530;
+  --rr-gold-hi: #FFE082;
+  --rr-gold-dark: #A87010;
+  --rr-prestige-bg-top: #FDF4DC;
+  --rr-prestige-bg-bot: #F0D99F;
+
+  /* Accent */
+  --rr-teal: #2A7A88;
+
+  /* Typography */
+  --rr-font-display: 'Press Start 2P', monospace;
+  --rr-font-body: 'VT323', monospace;
+  --rr-text-xs: 12px;
+  --rr-text-sm: 14px;
+  --rr-text-md: 18px;
+  --rr-text-lg: 22px;
+
+  /* Spacing & Pixel Borders */
+  --rr-space-1: 4px;
+  --rr-space-2: 8px;
+  --rr-space-3: 12px;
+  --rr-space-4: 16px;
+  --rr-border-w: 3px;
+  --rr-shadow-px: 3px 4px 0 rgba(34, 28, 41, 0.35);
+}
+
+/* Integer nearest-neighbor pixel crispness rule */
+.rr-pixel {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* 9-Slice Panel Frames (CSS border-image option + pure CSS fallback) */
+.rr-panel {
+  background: var(--rr-panel-bg);
+  border: var(--rr-border-w) solid var(--rr-border);
+  box-shadow:
+    inset 3px 3px 0 var(--rr-panel-hi),
+    inset -3px -3px 0 var(--rr-panel-muted),
+    var(--rr-shadow-px);
+}
+
+.rr-panel-9slice {
+  border: 12px solid transparent;
+  border-image: url('./ui/panel-cream-9slice.png') 12 fill stretch;
+  image-rendering: pixelated;
+}
+
+.rr-topbar {
+  background: var(--rr-panel-bg);
+  border: var(--rr-border-w) solid var(--rr-border);
+  box-shadow:
+    inset 3px 3px 0 var(--rr-panel-hi),
+    inset -3px -3px 0 var(--rr-panel-muted),
+    var(--rr-shadow-px);
+}
+
+.rr-panel-prestige {
+  background: linear-gradient(180deg, var(--rr-prestige-bg-top) 0%, var(--rr-prestige-bg-bot) 100%);
+  border: var(--rr-border-w) solid var(--rr-border);
+  box-shadow:
+    inset 3px 3px 0 var(--rr-gold-hi),
+    inset -3px -3px 0 var(--rr-gold-dark),
+    var(--rr-shadow-px);
+}
+
+.rr-modal-welcome {
+  background: var(--rr-panel-bg);
+  border: 4px solid var(--rr-ink);
+  box-shadow:
+    inset 0 0 0 3px var(--rr-gold),
+    inset 0 0 0 6px var(--rr-ink),
+    6px 8px 0 rgba(34, 28, 41, 0.55);
+}
+
+/* Button States */
+.rr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--rr-font-display);
+  cursor: pointer;
+  user-select: none;
+  border: 3px solid var(--rr-ink);
+  transition: transform 60ms steps(2);
+}
+
+/* 1. BUY (Affordable — ALWAYS buy-green, NEVER red) */
+.rr-btn-buy {
+  background: var(--rr-buy-bg);
+  color: var(--rr-buy-ink);
+  box-shadow: inset 2px 2px 0 var(--rr-buy-hi), inset -2px -2px 0 var(--rr-buy-dark);
+}
+.rr-btn-buy:hover {
+  background: var(--rr-buy-hover);
+}
+.rr-btn-buy:active {
+  background: var(--rr-buy-pressed);
+  box-shadow: inset 2px 2px 0 var(--rr-buy-dark), inset -2px -2px 0 var(--rr-buy-hi);
+  transform: translateY(2px);
+}
+
+/* 2. OWNED */
+.rr-btn-owned {
+  background: var(--rr-owned-bg);
+  color: var(--rr-owned-ink);
+  border-color: var(--rr-owned-border);
+  box-shadow: inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #9CD4B3;
+  cursor: default;
+}
+
+/* 3. DISABLED (Unaffordable) */
+.rr-btn-disabled {
+  background: var(--rr-disabled-bg);
+  color: var(--rr-disabled-ink);
+  border-color: var(--rr-disabled-border);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* 4. LOCKED (Tier not yet unlocked) */
+.rr-btn-locked {
+  background: var(--rr-locked-bg);
+  color: var(--rr-locked-ink);
+  border: 3px dashed var(--rr-locked-border);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Manual Flip CTA (Primary action earning cash) */
+.rr-btn-flip {
+  background: var(--rr-flip-bg);
+  color: #FFFDF7;
+  box-shadow: inset 3px 3px 0 var(--rr-flip-hi), inset -3px -3px 0 var(--rr-flip-dark), 3px 3px 0 var(--rr-ink);
+}
+.rr-btn-flip:hover { background: var(--rr-flip-hover); }
+.rr-btn-flip:active { background: var(--rr-flip-pressed); transform: translateY(2px); }
+
+/* Retire & Franchise CTA (Gold prestige action) */
+.rr-btn-prestige {
+  background: var(--rr-gold);
+  color: var(--rr-ink);
+  box-shadow: inset 3px 3px 0 var(--rr-gold-hi), inset -3px -3px 0 var(--rr-gold-dark), 3px 3px 0 var(--rr-ink);
+}
+.rr-btn-prestige:hover { background: #F7C248; }
+.rr-btn-prestige:active { background: #D99B1E; transform: translateY(2px); }
